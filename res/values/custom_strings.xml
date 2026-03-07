@@ -439,4 +439,8 @@
     <string name="qs_blur_enabled_summary">Blur the background of both Quick Settings designs and the notification shade. Turn off to use solid colors.</string>
     <string name="qs_pure_black_title">Pure black</string>
     <string name="qs_pure_black_summary">Use a pure black background for Quick Settings and the notification shade when blur is off.</string>
+
+    <!-- Axion homepage UI -->
+    <string name="gms_enabled_title">Google services</string>
+    <string name="wellbeing_title">Digital wellbeing</string>
 </resources>

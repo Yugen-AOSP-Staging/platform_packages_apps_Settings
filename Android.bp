@@ -132,6 +132,9 @@ android_library {
         "dynamiccolors",
         "com.android.text.flags-aconfig-java",
         "custom-preference",
+
+        // Axion dependencies
+        "ax_compose",
     ],
 
     plugins: [
