@@ -430,4 +430,9 @@
     <!-- Volume dialog position -->
     <string name="volume_panel_on_left_title">Left volume panel</string>
     <string name="volume_panel_on_left_summary">Show the volume panel on the left side of the screen</string>
+    
+    <!-- Quick Settings panel style -->
+    <string name="qs_panel_style_title">Quick Settings panel style</string>
+    <string name="qs_panel_style_stock">AOSP</string>
+    <string name="qs_panel_style_modular">Modular</string>
 </resources>

@@ -190,6 +190,14 @@
             android:fragment="com.android.settings.notification.StatusBarSettings"
             settings:controller="com.android.settings.notification.StatusBarSettingsPreferenceController" />
 
+        <com.android.settings.custom.preference.SecureSettingListPreference
+            android:key="ax_qs_style"
+            android:order="24"
+            android:title="@string/qs_panel_style_title"
+            android:summary="%s"
+            android:entries="@array/qs_panel_style_entries"
+            android:entryValues="@array/qs_panel_style_values"
+            android:defaultValue="1" />
 
         <com.android.settingslib.RestrictedPreference
             android:key="app_and_notif_cell_broadcast_settings"
