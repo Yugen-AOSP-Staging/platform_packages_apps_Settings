@@ -3845,6 +3845,10 @@
 
     <!-- About phone screen, status item label  [CHAR LIMIT=40] -->
     <string name="firmware_version">Android version</string>
+    <!-- About phone screen, build type label  [CHAR LIMIT=40] -->
+    <string name="custom_build_type">Build type</string>
+    <!-- About phone screen, memetainer label  [CHAR LIMIT=40] -->
+    <string name="custom_maintainer">Memetainer</string>
     <!-- About phone screen, status item label  [CHAR LIMIT=60] -->
     <string name="security_patch">Android security update</string>
     <!-- About phone screen, status item label  [CHAR LIMIT=40] -->

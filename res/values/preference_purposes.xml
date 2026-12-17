@@ -213,6 +213,8 @@
     <string name="kernel_version_purpose" translatable="false">The kernel version of the device</string>
     <string name="module_version_purpose" translatable="false">The date of the last system update</string>
     <string name="os_build_number_purpose" translatable="false">The device build number</string>
+    <string name="custom_build_type_purpose" translatable="false">The official or unofficial build type of this ROM</string>
+    <string name="custom_maintainer_purpose" translatable="false">The memetainer of this device build</string>
     <string name="os_firmware_version_purpose" translatable="false">The Android version name or number</string>
     <string name="security_key_purpose" translatable="false">The date of the last Android security update</string>
     <string name="camera_flash_notification_purpose" translatable="false">Whether the camera light flashes for notifications or alarms</string>

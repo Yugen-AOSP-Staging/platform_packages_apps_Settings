@@ -101,6 +101,18 @@ open class MyDeviceInfoScreen :
                         +ImeiPreference(context, i, activeModemCount, imeiList) order (i + 33)
                     }
                     +FirmwareVersionScreen.KEY order 42
+                    +CustomAboutPreference(
+                        propKey = "ro.custom.build_type",
+                        key = CustomAboutPreferenceController.KEY_BUILD_TYPE,
+                        title = R.string.custom_build_type,
+                        purpose = R.string.custom_build_type_purpose,
+                    ) order 43
+                    +CustomAboutPreference(
+                        propKey = "ro.custom.maintainer",
+                        key = CustomAboutPreferenceController.KEY_MAINTAINER,
+                        title = R.string.custom_maintainer,
+                        purpose = R.string.custom_maintainer_purpose,
+                    ) order 44
                 }
         }
 
