@@ -437,4 +437,6 @@
     <string name="qs_panel_style_modular">Modular</string>
     <string name="qs_blur_enabled_title">Quick Settings blur</string>
     <string name="qs_blur_enabled_summary">Blur the background of both Quick Settings designs and the notification shade. Turn off to use solid colors.</string>
+    <string name="qs_pure_black_title">Pure black</string>
+    <string name="qs_pure_black_summary">Use a pure black background for Quick Settings and the notification shade when blur is off.</string>
 </resources>

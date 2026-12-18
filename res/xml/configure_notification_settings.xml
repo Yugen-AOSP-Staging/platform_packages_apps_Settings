@@ -207,6 +207,14 @@
             android:summary="@string/qs_blur_enabled_summary"
             android:defaultValue="true" />
 
+        <com.android.settings.custom.preference.SecureSettingSwitchPreference
+            android:key="ax_qs_pure_black"
+            android:order="26"
+            android:title="@string/qs_pure_black_title"
+            android:summary="@string/qs_pure_black_summary"
+            android:defaultValue="true"
+            settings:controller="com.android.settings.system.AxQsPureBlackPreferenceController" />
+
         <com.android.settingslib.RestrictedPreference
             android:key="app_and_notif_cell_broadcast_settings"
             android:order="24"
