@@ -18,10 +18,18 @@ package com.android.settings.system
 
 import android.content.ContentResolver
 import android.content.Context
+import android.database.ContentObserver
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.util.Log
+import androidx.preference.Preference
+import androidx.preference.PreferenceScreen
 import com.android.settings.R
 import com.android.settings.core.BasePreferenceController
+import com.android.settingslib.core.lifecycle.LifecycleObserver
+import com.android.settingslib.core.lifecycle.events.OnStart
+import com.android.settingslib.core.lifecycle.events.OnStop
 import com.android.systemui.Flags
 
 /**
@@ -29,9 +37,54 @@ import com.android.systemui.Flags
  * panels, allowing the user to switch between "Dual Shade" and "Single Shade".
  */
 class ShadePanelsPreferenceController(context: Context, key: String) :
-    BasePreferenceController(context, key) {
+    BasePreferenceController(context, key), LifecycleObserver, OnStart, OnStop {
+
+    private var preference: Preference? = null
+
+    private val contentObserver =
+        object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) {
+                refreshPreference()
+            }
+        }
 
     override fun getAvailabilityStatus(): Int = getDualShadeAvailability(mContext)
+
+    override fun displayPreference(screen: PreferenceScreen) {
+        super.displayPreference(screen)
+        preference = screen.findPreference(preferenceKey)
+        refreshPreference()
+    }
+
+    override fun updateState(preference: Preference) {
+        super.updateState(preference)
+        val modularQsSelected = AxQsStylePreferenceController.isModularQsSelected(mContext)
+        val dualShadeEnabled = mContext.contentResolver.isDualShadeEnabled()
+        preference.isEnabled =
+            getDualShadeAvailability(mContext) == AVAILABLE &&
+                (!modularQsSelected || !dualShadeEnabled)
+    }
+
+    private fun refreshPreference() {
+        preference?.let { updateState(it) }
+    }
+
+    override fun onStart() {
+        mContext.contentResolver.registerContentObserver(
+            Settings.Secure.getUriFor(Settings.Secure.DUAL_SHADE),
+            false,
+            contentObserver,
+        )
+        mContext.contentResolver.registerContentObserver(
+            Settings.Secure.getUriFor(AxQsStylePreferenceController.PREFERENCE_KEY),
+            false,
+            contentObserver,
+        )
+    }
+
+    override fun onStop() {
+        mContext.contentResolver.unregisterContentObserver(contentObserver)
+    }
 
     override fun getSummary(): CharSequence? {
         if (getAvailabilityStatus() != AVAILABLE) {

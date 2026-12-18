@@ -145,6 +145,8 @@ class ShadePanelsFragmentTest {
     }
 
     private fun launchFragment(dualShadeEnabled: Boolean) {
+        // Use the stock QS style so both shade options are selectable.
+        Settings.Secure.putInt(context.contentResolver, "ax_qs_style", 0)
         // Set the initial setting value.
         Settings.Secure.putInt(
             context.contentResolver,

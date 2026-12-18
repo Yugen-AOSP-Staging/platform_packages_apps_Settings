@@ -197,7 +197,8 @@
             android:summary="%s"
             android:entries="@array/qs_panel_style_entries"
             android:entryValues="@array/qs_panel_style_values"
-            android:defaultValue="1" />
+            android:defaultValue="1"
+            settings:controller="com.android.settings.system.AxQsStylePreferenceController" />
 
         <com.android.settings.custom.preference.SystemSettingSwitchPreference
             android:key="qs_blur_enabled"

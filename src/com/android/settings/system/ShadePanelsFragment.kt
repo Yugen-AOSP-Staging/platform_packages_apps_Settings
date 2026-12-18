@@ -57,6 +57,7 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
 
     override fun getCandidates(): List<CandidateInfo> {
         val context = requireContext()
+        val modularQsSelected = AxQsStylePreferenceController.isModularQsSelected(context)
         return listOf(
             // Separate panels option (aka Dual Shade)
             CandidateInfoExtra(
@@ -70,7 +71,7 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
                 context.getText(R.string.shade_panels_combined_title),
                 context.getText(R.string.shade_panels_combined_summary),
                 KEY_SINGLE_SHADE_PREFERENCE,
-                true
+                !modularQsSelected
             )
         )
     }
@@ -112,6 +113,12 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
     /** Persist the selected value. */
     override fun setDefaultKey(key: String): Boolean {
         val enableDualShade = key == KEY_DUAL_SHADE_PREFERENCE
+        if (
+            !enableDualShade &&
+                AxQsStylePreferenceController.isModularQsSelected(requireContext())
+        ) {
+            return false
+        }
         return requireContext().contentResolver.setDualShadeEnabled(enableDualShade)
     }
 
