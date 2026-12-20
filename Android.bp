@@ -135,6 +135,7 @@ android_library {
 
         // Axion dependencies
         "ax_compose",
+        "ax_deviceinfo",
     ],
 
     plugins: [

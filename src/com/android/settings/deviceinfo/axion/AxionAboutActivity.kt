@@ -20,7 +20,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.android.axion.compose.about.AxionAboutScreen
 import com.android.settings.Settings.MyDeviceInfoActivity
 import com.android.settingslib.spa.framework.theme.SettingsTheme
 
@@ -32,7 +31,7 @@ class AxionAboutActivity : ComponentActivity() {
 
         setContent {
             SettingsTheme {
-                AxionAboutScreen(
+                YugenAboutScreen(
                     onNavigateBack = { finish() },
                     onNavigateToDeviceInfo = {
                         startActivity(Intent(this, MyDeviceInfoActivity::class.java))
