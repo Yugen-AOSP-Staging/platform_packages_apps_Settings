@@ -72,6 +72,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.layout.onSizeChanged
@@ -83,6 +85,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import android.os.Build
 import android.os.SystemProperties
@@ -91,11 +94,14 @@ import com.android.axion.compose.preferences.SettingsType
 import com.android.axion.compose.preferences.rememberSettingString
 import com.android.axion.compose.scaffold.AxionScaffold
 import com.android.axion.deviceinfo.DeviceInfoProvider
+import com.android.settings.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 @Stable
 private class StableImageBitmap(val bitmap: ImageBitmap?)
+
+private val DotMatrixFont = FontFamily(Font(R.font.dot_matrix))
 
 private fun formatYugenVersion(rawVersion: String): String {
   if (rawVersion.isBlank()) return Build.VERSION.RELEASE
@@ -280,16 +286,30 @@ private fun BannerSection(
               modifier = Modifier.padding(20.dp),
               verticalArrangement = Arrangement.SpaceBetween,
             ) {
-              Column {
+              Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
                 Text(
-                  "YUGEN",
-                  style = MaterialTheme.typography.titleMediumEmphasized,
+                  text = "YUGEN",
+                  style =
+                    MaterialTheme.typography.titleMediumEmphasized.copy(
+                      fontFamily = DotMatrixFont,
+                      fontSize = 28.sp,
+                      lineHeight = 32.sp,
+                      letterSpacing = 0.sp,
+                    ),
                   color = MaterialTheme.colorScheme.onSurface,
+                  maxLines = 1,
+                  overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                  version,
-                  style = MaterialTheme.typography.headlineSmall,
+                  text = version,
+                  style =
+                    MaterialTheme.typography.headlineSmall.copy(
+                      fontFamily = DotMatrixFont,
+                      fontSize = 26.sp,
+                      lineHeight = 30.sp,
+                      letterSpacing = 0.sp,
+                    ),
                   color = MaterialTheme.colorScheme.onSurface,
                   maxLines = 2,
                   overflow = TextOverflow.Ellipsis,
