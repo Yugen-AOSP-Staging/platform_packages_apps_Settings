@@ -42,6 +42,7 @@ import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.sound.HandsFreeProfileOutputPreferenceController;
 import com.android.settings.sound.SliderVolumizer;
 import com.android.settings.sound.VolumeDialogPositionPreferenceController;
+import com.android.settings.sound.VolumePanelStylePreferenceController;
 import com.android.settings.sound.VolumeSliderPreference;
 import com.android.settings.widget.PreferenceCategoryController;
 import com.android.settings.widget.UpdatableListPreferenceDialogFragment;
@@ -288,6 +289,7 @@ public class SoundSettings extends DashboardFragment implements OnActivityResult
                 new VolumeDialogPositionPreferenceController(context);
 
         controllers.add(volumeDialogPositionPreferenceController);
+        controllers.add(new VolumePanelStylePreferenceController(context));
 
         controllers.add(dialPadTonePreferenceController);
         controllers.add(notificationSoundEnabledPreferenceController);

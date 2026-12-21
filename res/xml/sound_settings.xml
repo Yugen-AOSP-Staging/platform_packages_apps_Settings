@@ -187,6 +187,14 @@
             android:summary="@string/volume_panel_on_left_summary"
             android:order="-138" />
 
+        <ListPreference
+            android:key="volume_panel_style"
+            android:title="@string/volume_panel_style_title"
+            android:entries="@array/volume_panel_style_entries"
+            android:entryValues="@array/volume_panel_style_values"
+            android:defaultValue="1"
+            android:order="-139" />
+
         <com.android.settingslib.PrimarySwitchPreference
             android:key="gesture_prevent_ringing_sound"
             android:title="@string/gesture_prevent_ringing_sound_title"

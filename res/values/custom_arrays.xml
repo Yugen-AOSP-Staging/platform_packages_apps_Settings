@@ -52,6 +52,19 @@
         <item>4</item>
     </string-array>
 
+    <!-- Volume panel style -->
+    <string-array name="volume_panel_style_entries">
+        <item>@string/volume_panel_style_aosp</item>
+        <item>@string/volume_panel_style_nothing</item>
+        <item>@string/volume_panel_style_moto</item>
+    </string-array>
+
+    <string-array name="volume_panel_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
     <!-- Quick Settings panel style -->
     <string-array name="qs_panel_style_entries">
         <item>@string/qs_panel_style_stock</item>

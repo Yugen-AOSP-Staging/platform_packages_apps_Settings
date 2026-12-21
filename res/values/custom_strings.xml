@@ -430,6 +430,10 @@
     <!-- Volume dialog position -->
     <string name="volume_panel_on_left_title">Left volume panel</string>
     <string name="volume_panel_on_left_summary">Show the volume panel on the left side of the screen</string>
+    <string name="volume_panel_style_title">Volume panel style</string>
+    <string name="volume_panel_style_aosp">AOSP</string>
+    <string name="volume_panel_style_nothing">NothingOS</string>
+    <string name="volume_panel_style_moto">Motorola</string>
     
     <!-- Quick Settings panel style -->
     <string name="qs_panel_style_title">Quick Settings panel style</string>
