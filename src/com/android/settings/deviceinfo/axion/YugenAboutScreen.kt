@@ -21,7 +21,6 @@ import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,6 +38,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -51,6 +51,7 @@ import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Smartphone
 import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -74,7 +75,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -207,13 +208,16 @@ fun YugenAboutScreen(
       ) {
         BannerSection(
           version = deviceInfo.axionVersion,
-          buildType = deviceInfo.axionBuildType,
-          maintainer = deviceInfo.maintainer,
           deviceName = deviceName,
           wallpaperHolder = wallpaperHolder,
           deviceImageHolder = deviceImageHolder,
           isTablet = isTablet,
           onDeviceNameClick = { showEditDialog = true },
+        )
+
+        BuildStatusCard(
+          buildType = deviceInfo.axionBuildType,
+          maintainer = deviceInfo.maintainer,
         )
 
         SpecsGrid(
@@ -252,8 +256,6 @@ fun YugenAboutScreen(
 @Composable
 private fun BannerSection(
   version: String,
-  buildType: String,
-  maintainer: String,
   deviceName: String,
   wallpaperHolder: StableImageBitmap,
   deviceImageHolder: StableImageBitmap,
@@ -287,14 +289,14 @@ private fun BannerSection(
               verticalArrangement = Arrangement.SpaceBetween,
             ) {
               Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                @OptIn(ExperimentalMaterial3ExpressiveApi::class)
                 Text(
                   text = "YUGEN",
                   style =
-                    MaterialTheme.typography.titleMediumEmphasized.copy(
+                    MaterialTheme.typography.titleMedium.copy(
                       fontFamily = DotMatrixFont,
-                      fontSize = 28.sp,
-                      lineHeight = 32.sp,
+                      fontWeight = FontWeight.Normal,
+                      fontSize = 20.sp,
+                      lineHeight = 24.sp,
                       letterSpacing = 0.sp,
                     ),
                   color = MaterialTheme.colorScheme.onSurface,
@@ -304,10 +306,11 @@ private fun BannerSection(
                 Text(
                   text = version,
                   style =
-                    MaterialTheme.typography.headlineSmall.copy(
+                    MaterialTheme.typography.titleMedium.copy(
                       fontFamily = DotMatrixFont,
-                      fontSize = 26.sp,
-                      lineHeight = 30.sp,
+                      fontWeight = FontWeight.Normal,
+                      fontSize = 20.sp,
+                      lineHeight = 24.sp,
                       letterSpacing = 0.sp,
                     ),
                   color = MaterialTheme.colorScheme.onSurface,
@@ -315,7 +318,6 @@ private fun BannerSection(
                   overflow = TextOverflow.Ellipsis,
                 )
               }
-              StatusChip(buildType = buildType, maintainer = maintainer)
             }
           }
 
@@ -587,45 +589,99 @@ private fun DeviceDetailsSection(androidVersion: String, onSeeAll: () -> Unit) {
 }
 
 @Composable
-private fun StatusChip(
+private fun BuildStatusCard(
   buildType: String,
   maintainer: String,
 ) {
   val isOfficial = buildType.lowercase() in listOf("official", "stable")
   val containerColor = if (isOfficial) MaterialTheme.colorScheme.secondaryContainer
-    else MaterialTheme.colorScheme.surfaceContainerHigh
+    else MaterialTheme.colorScheme.surfaceBright
   val contentColor = if (isOfficial) MaterialTheme.colorScheme.onSecondaryContainer
     else MaterialTheme.colorScheme.onSurface
+  val accentColor = if (isOfficial) MaterialTheme.colorScheme.primary
+    else MaterialTheme.colorScheme.onSurfaceVariant
+  val secondaryContentColor = contentColor.copy(alpha = 0.72f)
 
   Surface(
-    shape = RoundedCornerShape(20.dp),
+    modifier = Modifier.fillMaxWidth(),
+    shape = RoundedCornerShape(24.dp),
     color = containerColor,
   ) {
-    Row(
-      modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-      horizontalArrangement = Arrangement.spacedBy(4.dp),
-      verticalAlignment = Alignment.CenterVertically,
+    Column(
+      modifier = Modifier.fillMaxWidth().padding(20.dp),
+      verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-      if (isOfficial) {
-        Icon(
-          imageVector = Icons.Outlined.Verified,
-          contentDescription = null,
-          modifier = Modifier.size(12.dp),
-          tint = contentColor,
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        Surface(
+          modifier = Modifier.size(44.dp),
+          shape = CircleShape,
+          color = accentColor.copy(alpha = 0.14f),
+        ) {
+          Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Icon(
+              imageVector =
+                if (isOfficial) Icons.Outlined.Verified
+                else Icons.Outlined.DeveloperBoard,
+              contentDescription = null,
+              modifier = Modifier.size(22.dp),
+              tint = accentColor,
+            )
+          }
+        }
+        Column(
+          modifier = Modifier.weight(1f),
+          verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+          Text(
+            text = "Build status",
+            style = MaterialTheme.typography.labelMedium,
+            color = secondaryContentColor,
+          )
+          Text(
+            text = if (isOfficial) "Official build" else "Unofficial build",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = contentColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+          )
+        }
+        Surface(
+          shape = RoundedCornerShape(50),
+          color = accentColor.copy(alpha = 0.14f),
+        ) {
+          Text(
+            text = buildType.ifBlank { "Unknown" },
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = accentColor,
+            maxLines = 1,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+          )
+        }
+      }
+
+      HorizontalDivider(color = contentColor.copy(alpha = 0.12f))
+
+      Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+          text = "Memetainer",
+          style = MaterialTheme.typography.labelMedium,
+          color = secondaryContentColor,
+        )
+        Text(
+          text = maintainer.ifBlank { "Unknown" },
+          style = MaterialTheme.typography.bodyLarge,
+          fontWeight = FontWeight.SemiBold,
+          color = contentColor,
+          maxLines = 2,
+          overflow = TextOverflow.Ellipsis,
         )
       }
-      Text(
-        text = if (isOfficial) "$buildType · $maintainer" else maintainer,
-        style = MaterialTheme.typography.labelSmall.copy(
-          lineHeightStyle = LineHeightStyle(
-            alignment = LineHeightStyle.Alignment.Center,
-            trim = LineHeightStyle.Trim.Both,
-          ),
-        ),
-        color = contentColor,
-        softWrap = false,
-        modifier = Modifier.basicMarquee(),
-      )
     }
   }
 }
