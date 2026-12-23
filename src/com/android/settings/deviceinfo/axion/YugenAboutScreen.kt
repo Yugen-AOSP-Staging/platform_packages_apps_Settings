@@ -206,18 +206,15 @@ fun YugenAboutScreen(
             .padding(horizontal = 24.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
       ) {
-        BannerSection(
+        HeroSection(
           version = deviceInfo.axionVersion,
           deviceName = deviceName,
           wallpaperHolder = wallpaperHolder,
           deviceImageHolder = deviceImageHolder,
           isTablet = isTablet,
-          onDeviceNameClick = { showEditDialog = true },
-        )
-
-        BuildStatusCard(
           buildType = deviceInfo.axionBuildType,
           maintainer = deviceInfo.maintainer,
+          onDeviceNameClick = { showEditDialog = true },
         )
 
         SpecsGrid(
@@ -250,6 +247,60 @@ fun YugenAboutScreen(
       },
       onDismiss = { showEditDialog = false },
     )
+  }
+}
+
+@Composable
+private fun HeroSection(
+  version: String,
+  deviceName: String,
+  wallpaperHolder: StableImageBitmap,
+  deviceImageHolder: StableImageBitmap,
+  isTablet: Boolean,
+  buildType: String,
+  maintainer: String,
+  onDeviceNameClick: () -> Unit,
+) {
+  val gap = 4.dp
+  val bannerHeight = 320.dp
+  val surfaceColor = MaterialTheme.colorScheme.surfaceBright
+  Box(modifier = Modifier.fillMaxWidth()) {
+    Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+      BannerSection(
+        version = version,
+        deviceName = deviceName,
+        wallpaperHolder = wallpaperHolder,
+        deviceImageHolder = deviceImageHolder,
+        isTablet = isTablet,
+        onDeviceNameClick = onDeviceNameClick,
+      )
+      BuildStatusCard(buildType = buildType, maintainer = maintainer)
+    }
+
+    // Bridge the banner and status card on both upper columns with the same
+    // small connector used by the upper three segments.
+    Row(
+      modifier =
+        Modifier.align(Alignment.TopCenter)
+          .offset(y = bannerHeight - 6.dp)
+          .fillMaxWidth(),
+      horizontalArrangement = Arrangement.spacedBy(gap),
+    ) {
+      Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+        Surface(
+          modifier = Modifier.width(48.dp).height(12.dp),
+          shape = RoundedCornerShape(50),
+          color = surfaceColor,
+        ) {}
+      }
+      Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+        Surface(
+          modifier = Modifier.width(48.dp).height(12.dp),
+          shape = RoundedCornerShape(50),
+          color = surfaceColor,
+        ) {}
+      }
+    }
   }
 }
 
@@ -594,84 +645,50 @@ private fun BuildStatusCard(
   maintainer: String,
 ) {
   val isOfficial = buildType.lowercase() in listOf("official", "stable")
-  val containerColor = if (isOfficial) MaterialTheme.colorScheme.secondaryContainer
-    else MaterialTheme.colorScheme.surfaceBright
-  val contentColor = if (isOfficial) MaterialTheme.colorScheme.onSecondaryContainer
-    else MaterialTheme.colorScheme.onSurface
+  val containerColor = MaterialTheme.colorScheme.surfaceBright
+  val contentColor = MaterialTheme.colorScheme.onSurface
   val accentColor = if (isOfficial) MaterialTheme.colorScheme.primary
     else MaterialTheme.colorScheme.onSurfaceVariant
-  val secondaryContentColor = contentColor.copy(alpha = 0.72f)
+  val pillContainerColor = if (isOfficial) MaterialTheme.colorScheme.primaryContainer
+    else MaterialTheme.colorScheme.surfaceContainerHighest
+  val pillContentColor = if (isOfficial) MaterialTheme.colorScheme.onPrimaryContainer
+    else MaterialTheme.colorScheme.onSurfaceVariant
+  val badgeText = (buildType.ifBlank { if (isOfficial) "Official" else "Unofficial" }).uppercase()
 
   Surface(
     modifier = Modifier.fillMaxWidth(),
     shape = RoundedCornerShape(24.dp),
     color = containerColor,
   ) {
-    Column(
+    Row(
       modifier = Modifier.fillMaxWidth().padding(20.dp),
-      verticalArrangement = Arrangement.spacedBy(16.dp),
+      horizontalArrangement = Arrangement.spacedBy(12.dp),
+      verticalAlignment = Alignment.CenterVertically,
     ) {
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
+      Surface(
+        modifier = Modifier.size(44.dp),
+        shape = CircleShape,
+        color = accentColor.copy(alpha = 0.14f),
       ) {
-        Surface(
-          modifier = Modifier.size(44.dp),
-          shape = CircleShape,
-          color = accentColor.copy(alpha = 0.14f),
-        ) {
-          Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Icon(
-              imageVector =
-                if (isOfficial) Icons.Outlined.Verified
-                else Icons.Outlined.DeveloperBoard,
-              contentDescription = null,
-              modifier = Modifier.size(22.dp),
-              tint = accentColor,
-            )
-          }
-        }
-        Column(
-          modifier = Modifier.weight(1f),
-          verticalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-          Text(
-            text = "Build status",
-            style = MaterialTheme.typography.labelMedium,
-            color = secondaryContentColor,
-          )
-          Text(
-            text = if (isOfficial) "Official build" else "Unofficial build",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-            color = contentColor,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-          )
-        }
-        Surface(
-          shape = RoundedCornerShape(50),
-          color = accentColor.copy(alpha = 0.14f),
-        ) {
-          Text(
-            text = buildType.ifBlank { "Unknown" },
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.SemiBold,
-            color = accentColor,
-            maxLines = 1,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+          Icon(
+            imageVector =
+              if (isOfficial) Icons.Outlined.Verified
+              else Icons.Outlined.DeveloperBoard,
+            contentDescription = null,
+            modifier = Modifier.size(22.dp),
+            tint = accentColor,
           )
         }
       }
-
-      HorizontalDivider(color = contentColor.copy(alpha = 0.12f))
-
-      Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+      Column(
+        modifier = Modifier.weight(1f),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+      ) {
         Text(
           text = "Memetainer",
           style = MaterialTheme.typography.labelMedium,
-          color = secondaryContentColor,
+          color = contentColor.copy(alpha = 0.72f),
         )
         Text(
           text = maintainer.ifBlank { "Unknown" },
@@ -680,6 +697,19 @@ private fun BuildStatusCard(
           color = contentColor,
           maxLines = 2,
           overflow = TextOverflow.Ellipsis,
+        )
+      }
+      Surface(
+        shape = RoundedCornerShape(50),
+        color = pillContainerColor,
+      ) {
+        Text(
+          text = badgeText,
+          style = MaterialTheme.typography.labelMedium,
+          fontWeight = FontWeight.SemiBold,
+          color = pillContentColor,
+          maxLines = 1,
+          modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
         )
       }
     }
