@@ -3,7 +3,9 @@ package com.google.android.settings.update
 import android.app.settings.SettingsEnums
 import android.content.Context
 import android.content.Intent
+import android.provider.Settings
 import com.android.settings.R
+import com.android.settings.system.SystemUpdateRepository
 import com.android.settings.core.PreferenceScreenMixin
 import com.android.settings.utils.makeLaunchIntent
 import com.android.settingslib.metadata.PersistentPreference
@@ -52,11 +54,8 @@ class SoftwareUpdateScreen :
     }
 
     override fun getLaunchIntent(context: Context, metadata: PreferenceMetadata?): Intent {
-        return makeLaunchIntent(
-            context,
-            SoftwareUpdateActivity::class.java,
-            metadata?.key,
-        )
+        return SystemUpdateRepository(context).getSystemUpdateIntent()
+            ?: Intent(Settings.ACTION_SYSTEM_UPDATE_SETTINGS)
     }
 
     override fun hasCompleteHierarchy(): Boolean = false

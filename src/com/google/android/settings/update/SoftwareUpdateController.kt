@@ -7,7 +7,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import com.android.settings.R
-import com.android.settings.spa.SpaActivity.Companion.startSpaActivity
 import com.android.settings.spa.preference.ComposePreferenceController
 import com.android.settings.system.SystemUpdateRepository
 import com.android.settingslib.spa.widget.preference.Preference
@@ -33,8 +32,11 @@ class SoftwareUpdateController(context: Context, key: String) :
                     override val icon: @Composable () -> Unit = {
                         SettingsIcon(ImageVector.vectorResource(R.drawable.ic_system_update))
                     }
-                    override val onClick = {
-                        mContext.startSpaActivity(SoftwareUpdatePageProvider.name)
+                    override val onClick: () -> Unit = {
+                        SystemUpdateRepository(mContext).getSystemUpdateIntent()?.let {
+                            mContext.startActivity(it)
+                        }
+                        Unit
                     }
                 }
         )
